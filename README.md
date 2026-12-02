@@ -33,12 +33,9 @@
 
 `DeepSeek` `SQL / SQLite` `Sentence-BERT` `Prompt Engineering`
 
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/presentation/text2sql-flow-mobile.png">
-  <img src="assets/presentation/text2sql-flow.png" alt="双路径 SQL 生成、候选选择与执行反馈" width="1040">
-</picture>
+[![自然语言到 SQL 的上下文增强框架](assets/text2sql/framework.jpg)](assets/text2sql/framework.jpg)
 
-在 RSL-SQL 基础上开展交通领域适配与提示校准。343 道问题的执行准确率为 **69.97%**，较同模型 DIN-SQL 提升 **5.54 个百分点**；成果以第一作者发表于 Transportation Safety and Environment。
+围绕复杂数据库的结构理解与 SQL 可靠生成，结合双向模式链接、上下文增强、候选选择和执行反馈完成多阶段查询。BIRD 交通子集的执行准确率为 **69.97%**，较同模型 DIN-SQL 提升 **5.54 个百分点**；成果以第一作者发表于 Transportation Safety and Environment。
 
 [项目详情 →](projects/text2sql.md) · [已发表论文](https://doi.org/10.1093/tse/tdag025)
 
@@ -46,10 +43,7 @@
 
 `BM25` `BGE / FAISS` `DeepSeek` `Semantic Scholar`
 
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/presentation/review-flow-mobile.png">
-  <img src="assets/presentation/review-flow.png" alt="检索、协议筛选、证据管理与写作流程" width="1040">
-</picture>
+[![任务分解、检索筛选、证据组织与综述生成](assets/literature-review/legacy-workflow.png)](assets/literature-review/legacy-workflow.png)
 
 独立实现三阶段研究系统，覆盖引用图回退、Protocol 筛选、证据追踪、缓存恢复与评测。检索 Macro R@200 从 **26.50% 到 36.78%**，筛选准确率从 **70.4% 到 81.6%**，分别对应独立模块实验。
 
@@ -57,11 +51,11 @@
 
 ## 算法与建模能力
 
-| 技能 | 实践 |
-| --- | --- |
-| 信号处理与迁移学习 | FFT / 小波包、特征筛选、MMD 域对齐与轴承诊断 |
-| 数据评价与资源配置 | 质量指标校准、LightGBM、Scaling Law、预算约束优化 |
-| 组合优化 | QUBO 编码、局部窗口重排与多车分层求解 |
-| 图像处理与聚类 | 去噪、特征表征、MDS / K-Means 与 GAN 实验 |
+| 技能 | 实践 | 竞赛 / 经历 |
+| --- | --- | --- |
+| 信号处理、特征工程与迁移学习 | 多采样率统一、滑窗、FFT / 小波包；互信息筛选与 MMD 域对齐，完成轴承诊断分析 | 2025 华为杯 |
+| 数据评价、预测与资源优化 | 22 项质量信号校准；LightGBM 配比预测、Scaling Law 拟合及预算约束求解 | 2026 华为杯 |
+| 数学规划与组合优化 | MILP / MIQP 到 QUBO 编码；处理时间窗、容量及变量规模限制，设计局部窗口与分层混合求解 | MathorCup |
+| 图像处理、聚类与生成建模 | 表格清洗、图像去噪、特征距离与 MDS / K-Means；开展 GAN 训练与生成结果分析 | 本科科研（非竞赛） |
 
 [四项实践与关键技能 →](projects/modeling-and-algorithms.md)

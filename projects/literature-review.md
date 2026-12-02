@@ -6,12 +6,9 @@
 
 面向研究人员，将文献检索、协议筛选、证据管理和综述写作连接起来。以稳定 ID 追踪论文与证据，保留模型输入、响应及评价记录，让生成过程可检查、可恢复。
 
-系统分为检索、筛选与证据整理、综述写作三个阶段，具体操作流程如下。
+方法流程覆盖任务分解、候选获取与筛选、证据组织、生成与核验。新版将其组织为检索、筛选与证据整理、综述写作三个阶段。
 
-<picture>
-  <source media="(max-width: 600px)" srcset="../assets/presentation/review-flow-mobile.png">
-  <img src="../assets/presentation/review-flow.png" alt="检索、协议筛选、证据管理和写作流程" width="1040">
-</picture>
+[![任务分解、检索筛选、证据组织与综述生成](../assets/literature-review/legacy-workflow.png)](../assets/literature-review/legacy-workflow.png)
 
 ## 核心结果
 
