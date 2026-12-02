@@ -49,7 +49,7 @@
 
 ### VR 与透视配置
 
-接入 Meta Quest 3，并完成 OVRPlugin + OpenXR、Persistent Passthrough 与 Underlay 配置。该部分依据现有项目配置记录整理；具体实现细节可在后续技术说明中展开。
+接入 Meta Quest 3，并完成 OVRPlugin + OpenXR、Persistent Passthrough 与 Underlay 配置。
 
 ## 演示文件
 
