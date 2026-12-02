@@ -1,90 +1,67 @@
-# 项目作品集
+# 王百川 · 技术作品集
 
-围绕大模型应用、驾驶仿真与优化建模的项目展示。
+**大模型应用 / 驾驶仿真 / 算法与建模**
 
-本作品集展示大模型应用、驾驶仿真与优化建模项目的方法、技术实现和实验成果。
+从车辆与设备联调，到检索生成、自动化评测和约束优化，展示个人开发工作与实验成果。
 
-[驾驶仿真平台](#沉浸式驾驶仿真平台) · [ODD 仿真测试](#自动驾驶-odd-仿真测试) · [NL2SQL](#大模型智能数据查询) · [文献综述生成](#自动化文献综述生成) · [算法与建模能力](#算法与建模能力)
+[驾驶仿真](#沉浸式驾驶仿真) · [ODD 测试](#自动驾驶-odd-测试) · [Text2SQL](#交通数据-text2sql) · [综述生成](#证据约束的综述生成) · [算法建模](#算法与建模)
 
-## 精选项目
+## 沉浸式驾驶仿真
 
-| 项目 | 技术与工具 | 主要内容 |
-| --- | --- | --- |
-| [沉浸式驾驶仿真平台](projects/carla-vr-driving.md) | CARLA · UE4 · MOZA · VR | 驾驶设备接入、实时渲染与 VR 交互 |
-| [自动驾驶 ODD 仿真测试](projects/odd-simulation.md) | RoadRunner · CARLA · Python | 2 张高保真地图、5 类冲突、2,268 次仿真与安全评估 |
-| [大模型智能数据查询](projects/text2sql.md) | NL2SQL · DeepSeek · SQL | 交通子集 EX 69.97%，第一作者已发表论文 |
-| [自动化文献综述生成](projects/literature-review.md) | LLM · BM25 / BGE · FAISS | 检索召回 26.50% → 36.78%，筛选准确率 70.4% → 81.6% |
-| [算法与建模能力](projects/modeling-and-algorithms.md) | 信号处理 · 机器学习 · 组合优化 | 四项实践：特征工程、迁移学习、资源优化与 QUBO 混合求解 |
+`CARLA` `UE4` `Blender` `Python` `MOZA` `Meta Quest 3`
 
-## 沉浸式驾驶仿真平台
+[![车内驾驶与道路环境](assets/carla/driving-view.png)](assets/carla/driving-demo-web.mp4)
 
-**从车辆建模到实体驾驶设备与 VR 接入，完成沉浸式驾驶仿真平台的相关开发。**
+独立完成车辆建模与骨骼绑定、驾驶摄像头、方向盘按键映射和 VR 接入，实现驾驶视角、前进／倒车及 Autopilot 切换。
 
-[![CARLA 车内驾驶画面](assets/carla/driving-view.png)](projects/carla-vr-driving.md)
+[项目详情 →](projects/carla-vr-driving.md) · [运行演示 · 23 秒](assets/carla/driving-demo-web.mp4)
 
-- **技术栈：** CARLA、Unreal Engine 4、Blender、Python、MOZA、Meta Quest 3。
-- **个人完成：** 车辆建模与骨骼绑定、车辆蓝图与摄像头配置、方向盘运动与按键映射、VR 接入及 XR 配置。
-- **交互功能：** 驾驶视角切换、前进／倒车切换、CARLA Autopilot 启停控制。
+## 自动驾驶 ODD 测试
 
-**[查看项目详情与实机照片 →](projects/carla-vr-driving.md)** · **[运行演示（约 23 秒）](assets/carla/driving-demo-web.mp4)**
+`RoadRunner` `CARLA` `Python` `Traffic Manager`
 
-## 自动驾驶 ODD 仿真测试
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/presentation/odd-maps-mobile.png">
+  <img src="assets/presentation/odd-maps.png" alt="两个测试场的真实航拍与 CARLA 重建对照" width="1040">
+</picture>
 
-**重建两个真实封闭测试场，通过五类交通冲突与参数化批量测试，分析 CARLA Autopilot 的动态 ODD 边界。**
+参与真实测试场重建、五类冲突场景与 Python 批量仿真。通过碰撞、停滞、TTC 与制动响应，分析控制器在不同条件下的安全表现。
 
-**场地 A：真实航拍 → CARLA 重建**
+[项目详情 →](projects/odd-simulation.md) · [建模过程 · 17.7 秒](assets/odd/map-modeling.mp4) · [五类场景演示](projects/odd-simulation.md#场景演示)
 
-[![场地 A：左侧为真实航拍，右侧为 CARLA 重建结果](assets/odd/map-a-comparison.png)](projects/odd-simulation.md)
+## 交通数据 Text2SQL
 
-**场地 B：真实航拍 → CARLA 重建**
+`DeepSeek` `SQL / SQLite` `Sentence-BERT` `Prompt Engineering`
 
-![场地 B：等大并排展示真实航拍与 CARLA 重建结果](assets/odd/map-b-comparison.png)
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/presentation/text2sql-flow-mobile.png">
+  <img src="assets/presentation/text2sql-flow.png" alt="双路径 SQL 生成、候选选择与执行反馈" width="1040">
+</picture>
 
-- **技术栈：** RoadRunner、CARLA、Python。
-- **个人参与：** 地图重建、五类冲突场景开发、Python 批量仿真、风险指标计算与结果分析。
-- **实验规模：** 论文报告执行 2,268 次仿真，2,171 次进入分析，2,042 次具有有效 TTC。
-- **研究结果：** 无保护左转碰撞率为 55.3%，最小 TTC 中位数为 0.59 秒；结果适用于论文测试条件，属于团队研究成果。
+在 RSL-SQL 基础上开展交通领域适配与提示校准。343 道问题的执行准确率为 **69.97%**，较同模型 DIN-SQL 提升 **5.54 个百分点**；成果以第一作者发表于 Transportation Safety and Environment。
 
-**[查看地图、场景视频与实验结果 →](projects/odd-simulation.md)** · **[实验来源与口径](projects/odd-sources.md)**
+[项目详情 →](projects/text2sql.md) · [已发表论文](https://doi.org/10.1093/tse/tdag025)
 
-## 大模型智能数据查询
+## 证据约束的综述生成
 
-**基于上下文增强，将自然语言问题转化为 SQL；在 RSL-SQL 基础上开展交通领域适配、实验分析与提示校准。**
+`BM25` `BGE / FAISS` `DeepSeek` `Semantic Scholar`
 
-[![交通 Text2SQL 方法架构](assets/text2sql/framework.jpg)](projects/text2sql.md)
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/presentation/review-flow-mobile.png">
+  <img src="assets/presentation/review-flow.png" alt="检索、协议筛选、证据管理与写作流程" width="1040">
+</picture>
 
-- **技术栈：** Python、SQL / SQLite、DeepSeek-Chat、Sentence-BERT。
-- **实验结果：** 343 道交通领域问题，EX 69.97%，较同模型 DIN-SQL 提升 5.54 个百分点；完整 BIRD 开发集 EX 65.51%。
-- **评估边界：** 人工复核后语义正确率 68.51%；区分执行一致与语义正确，明确上游方法来源。
-- **科研成果：** 第一作者发表于 Transportation Safety and Environment（2026）。
+独立实现三阶段研究系统，覆盖引用图回退、Protocol 筛选、证据追踪、缓存恢复与评测。检索 Macro R@200 从 **26.50% 到 36.78%**，筛选准确率从 **70.4% 到 81.6%**，分别对应独立模块实验。
 
-**[查看方法、实验结果与个人工作 →](projects/text2sql.md)** · **[论文原文](https://doi.org/10.1093/tse/tdag025)**
+[项目详情 →](projects/literature-review.md)
 
-## 自动化文献综述生成
+## 算法与建模
 
-**从智能座舱领域研究框架，发展为覆盖检索、筛选、证据管理与综述生成的三阶段系统。新版各模块独立完成。**
-
-- **技术栈：** Python、DeepSeek、BM25、BGE / FAISS、Semantic Scholar。
-- **关键实现：** 引用图缺失回退、Protocol 三分类筛选、证据 ID 与摘句校验、输入哈希检查、缓存与断点恢复。
-- **检索与筛选：** 1,358 查询的 Macro R@200 从 26.50% 到 36.78%；250 对人工 Gold 的筛选准确率从 70.4% 到 81.6%，分别为独立模块实验。
-- **生成评估：** 两题短稿盲评中，证据控制组的宏平均发现覆盖为 76.19%；完整长稿质量收益仍需进一步验证。
-
-**[查看版本演进、工程实现与实验结果 →](projects/literature-review.md)**
-
-
-## 算法与建模能力
-
-结合两届华为杯、MathorCup 与本科科研，展示数据处理、机器学习和优化求解的综合能力。
-
-| 技能方向 | 代表实践 |
+| 技能 | 实践 |
 | --- | --- |
-| 信号处理与迁移学习 | 轴承振动信号重采样、FFT / 小波包特征、特征筛选与 MMD 域对齐 |
-| 数据评价与资源优化 | 质量指标校准、LightGBM 损失预测、Scaling Law、预算约束优化 |
-| 约束建模与混合求解 | QUBO 编码、惩罚项、局部窗口重排与多车分层优化 |
-| 图像处理与聚类 | 去噪、图像表征、MDS / K-Means、聚类约束与 GAN 实验 |
+| 信号处理与迁移学习 | FFT / 小波包、特征筛选、MMD 域对齐与轴承诊断 |
+| 数据评价与资源配置 | 质量指标校准、LightGBM、Scaling Law、预算约束优化 |
+| 组合优化 | QUBO 编码、局部窗口重排与多车分层求解 |
+| 图像处理与聚类 | 去噪、特征表征、MDS / K-Means 与 GAN 实验 |
 
-**[查看四项实践中的关键实现与结果 →](projects/modeling-and-algorithms.md)**
-
----
-
-项目详情见各项目页面。
+[四项实践与关键技能 →](projects/modeling-and-algorithms.md)

@@ -1,60 +1,38 @@
 # 沉浸式驾驶仿真平台
 
-[返回项目作品集](../README.md)
+[作品集](../README.md) / 驾驶仿真
 
-**CARLA · Unreal Engine 4 · Blender · Python · MOZA · Meta Quest 3**
+**独立开发** · CARLA / UE4 / Blender / Python / MOZA / Meta Quest 3
 
-结合虚拟车辆、实体驾驶设备与 VR 头显，搭建沉浸式驾驶仿真平台。下述车辆制作、仿真配置、设备交互和 VR 接入工作均由本人完成。
+将虚拟车辆、实体方向盘与 VR 头显连接为可操作的驾驶仿真平台。驾驶者通过方向盘和踏板控制车辆，通过头部转动观察车内外环境。
 
-[查看或下载运行演示（约 23 秒）](../assets/carla/driving-demo-web.mp4) · [项目实现概览](#项目实现概览)
+[![车内驾驶画面，点击播放](../assets/carla/driving-view.png)](../assets/carla/driving-demo-web.mp4)
 
-## 驾驶画面
+[播放运行演示 · 约 23 秒](../assets/carla/driving-demo-web.mp4)
 
-[![CARLA 车内驾驶视角：车辆内饰、道路场景及车辆状态面板](../assets/carla/driving-view.png)](../assets/carla/driving-demo-web.mp4)
+## 我完成的工作
 
-*车内驾驶视角截图。点击图片可打开演示视频文件；若浏览器未直接播放，可下载后观看。*
-
-## 项目简介
-
-项目将车辆模型、驾驶控制和 VR 观察体验连接起来：在 CARLA 中配置车辆及驾驶视角，通过 MOZA 驾驶设备进行交互，并接入 Meta Quest 3 头显。
-
-展示重点包括车辆建模与骨骼绑定、车辆蓝图和摄像头配置、方向盘按键映射，以及 XR 相关配置。
-
-## 个人完成的工作
-
-| 模块 | 具体实现 |
+| 模块 | 实现 |
 | --- | --- |
-| 车辆建模 | 使用 Blender 进行车辆建模与骨骼绑定 |
-| 车辆与视角配置 | 配置 CARLA 车辆蓝图中的摄像头、VR 追踪摄像头及方向盘运动 |
-| 驾驶设备交互 | 接入 MOZA 驾驶设备，并设置方向盘按键映射 |
-| 功能控制 | 实现驾驶视角切换、前进／倒车切换和 CARLA Autopilot 启停控制 |
-| VR 设备接入 | 接入 Meta Quest 3，配置相关 XR 功能 |
-| XR 配置 | 将 XR API 调整为 OVRPlugin + OpenXR，创建 Persistent Passthrough 并设置为 Underlay |
+| 车辆制作 | Blender 车辆建模与骨骼绑定，配置 CARLA 车辆蓝图 |
+| 驾驶视角 | 驾驶摄像头、VR 追踪摄像头及方向盘运动配置 |
+| 设备交互 | MOZA 方向盘按键映射与操作联调 |
+| 功能控制 | 驾驶视角切换、前进／倒车、Autopilot 启停 |
+| VR / XR | Meta Quest 3 接入；OVRPlugin + OpenXR、Persistent Passthrough 与 Underlay 配置 |
 
-## 项目实现概览
+## 车辆制作与设备联调
 
-![车辆建模、MOZA 控制配置、方向盘按键映射与 Meta Quest 3 实机使用情况](../assets/carla/platform-overview.png)
+<picture>
+  <source media="(max-width: 600px)" srcset="../assets/presentation/carla-build-mobile.png">
+  <img src="../assets/presentation/carla-build.png" alt="车辆制作画面及方向盘、头显实机联调" width="1040">
+</picture>
 
-*原始项目汇报图，包含车辆制作、驾驶画面、设备配置及实机使用照片。*
+车辆制作、驾驶视角和实体设备控制形成连续开发流程：模型进入仿真环境后，配置观察视角与方向盘运动，再通过按键映射把常用功能整合到实体操作中。
 
-## 关键实现
+## 交互设计
 
-### 车辆与驾驶视角
+- **视角与观察：** 驾驶摄像头用于常规观察，VR 摄像头用于头部跟踪。
+- **驾驶与控制：** 实体按键承担视角切换、档位方向切换和 Autopilot 控制，减少驾驶时的键盘操作。
+- **软硬件联调：** 联合检查车辆响应、设备输入与头显显示，使各部分能在同一仿真环境运行。
 
-使用 Blender 完成车辆建模和骨骼绑定，并在 CARLA 车辆蓝图中配置驾驶摄像头、VR 追踪摄像头及方向盘运动，让车辆模型与驾驶观察视角共同服务于仿真交互。
-
-### 方向盘交互
-
-为 MOZA 方向盘设置功能按键，将驾驶视角切换、前进／倒车和 CARLA Autopilot 启停整合到实体设备操作中。具体按键位置见上方实现概览图。
-
-### VR 与透视配置
-
-接入 Meta Quest 3，并完成 OVRPlugin + OpenXR、Persistent Passthrough 与 Underlay 配置。
-
-## 演示文件
-
-- [运行演示 MP4（网页播放版）](../assets/carla/driving-demo-web.mp4)：约 23 秒，1280 × 720。
-- [车内驾驶画面](../assets/carla/driving-view.png)。
-- [项目实现概览图](../assets/carla/platform-overview.png)。
-
-视频与截图用于展示项目效果；截图中的瞬时帧率不作为性能测试结论。
+视频展示交互效果，画面中的瞬时帧率不作为性能基准。
