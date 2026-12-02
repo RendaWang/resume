@@ -1,12 +1,12 @@
-# 王百川 · 技术作品集
+# 项目作品集
 
 **大模型应用 / 驾驶仿真 / 算法与建模**
 
 从车辆与设备联调，到检索生成、自动化评测和约束优化，展示个人开发工作与实验成果。
 
-[驾驶仿真](#沉浸式驾驶仿真) · [ODD 测试](#自动驾驶-odd-测试) · [Text2SQL](#交通数据-text2sql) · [综述生成](#证据约束的综述生成) · [算法建模](#算法与建模)
+[驾驶仿真](#沉浸式驾驶仿真平台) · [ODD 测试](#自动驾驶-odd-仿真测试) · [Text2SQL](#大模型智能数据查询) · [综述生成](#自动化文献综述生成) · [算法建模](#算法与建模能力)
 
-## 沉浸式驾驶仿真
+## 沉浸式驾驶仿真平台
 
 `CARLA` `UE4` `Blender` `Python` `MOZA` `Meta Quest 3`
 
@@ -16,7 +16,7 @@
 
 [项目详情 →](projects/carla-vr-driving.md) · [运行演示 · 23 秒](assets/carla/driving-demo-web.mp4)
 
-## 自动驾驶 ODD 测试
+## 自动驾驶 ODD 仿真测试
 
 `RoadRunner` `CARLA` `Python` `Traffic Manager`
 
@@ -29,7 +29,7 @@
 
 [项目详情 →](projects/odd-simulation.md) · [建模过程 · 17.7 秒](assets/odd/map-modeling.mp4) · [五类场景演示](projects/odd-simulation.md#场景演示)
 
-## 交通数据 Text2SQL
+## 大模型智能数据查询
 
 `DeepSeek` `SQL / SQLite` `Sentence-BERT` `Prompt Engineering`
 
@@ -42,7 +42,7 @@
 
 [项目详情 →](projects/text2sql.md) · [已发表论文](https://doi.org/10.1093/tse/tdag025)
 
-## 证据约束的综述生成
+## 自动化文献综述生成
 
 `BM25` `BGE / FAISS` `DeepSeek` `Semantic Scholar`
 
@@ -55,7 +55,7 @@
 
 [项目详情 →](projects/literature-review.md)
 
-## 算法与建模
+## 算法与建模能力
 
 | 技能 | 实践 |
 | --- | --- |
