@@ -37,9 +37,7 @@
 
 **场地 B：真实航拍 → CARLA 重建**
 
-| 真实航拍 | CARLA 重建 |
-| --- | --- |
-| [![场地 B 的真实航拍](assets/odd/map-b-aerial.png)](projects/odd-simulation.md) | [![场地 B 的 CARLA 重建街景](assets/odd/map-b-street.png)](projects/odd-simulation.md) |
+![场地 B：等大并排展示真实航拍与 CARLA 重建结果](assets/odd/map-b-comparison.png)
 
 - **技术栈：** RoadRunner、CARLA、Python。
 - **个人参与：** 地图重建、五类冲突场景开发、Python 批量仿真、风险指标计算与结果分析。
