@@ -10,20 +10,22 @@
 
 | 项目 | 技术与工具 | 主要内容 |
 | --- | --- | --- |
-| 沉浸式驾驶仿真平台 | CARLA · UE4 · MOZA · VR | 驾驶设备接入、实时渲染与 VR 交互 |
+| [沉浸式驾驶仿真平台](projects/carla-vr-driving.md) | CARLA · UE4 · MOZA · VR | 驾驶设备接入、实时渲染与 VR 交互 |
 | 自动驾驶 ODD 仿真测试 | RoadRunner · CARLA · Python | 高保真地图、交通冲突场景与批量仿真实验 |
 | 大模型智能数据查询 | NL2SQL · DeepSeek | 将自然语言查询转化为 SQL，并通过执行结果评估 |
 | 自动化文献综述生成 | LLM · 检索 · 重排序 | 文献检索、证据组织与证据约束生成 |
 
 ## 沉浸式驾驶仿真平台
 
-**将实体驾驶设备与虚拟驾驶环境结合，展示驾驶仿真中的设备接入和交互效果。**
+**从车辆建模到实体驾驶设备与 VR 接入，完成沉浸式驾驶仿真平台的相关开发。**
 
-- **技术栈：** CARLA、Unreal Engine 4、MOZA 驾驶设备、VR。
-- **项目内容：** 驾驶设备接入、虚拟驾驶环境实时渲染、VR 驾驶交互。
-- **后续展示：** 实体设备与仿真画面对照、车内驾驶视角、系统架构。
+[![CARLA 车内驾驶画面](assets/carla/driving-view.png)](projects/carla-vr-driving.md)
 
-> 展示材料整理中：后续补充真实项目截图、个人负责模块与技术难点。
+- **技术栈：** CARLA、Unreal Engine 4、Blender、Python、MOZA、Meta Quest 3。
+- **个人完成：** 车辆建模与骨骼绑定、车辆蓝图与摄像头配置、方向盘运动与按键映射、VR 接入及 XR 配置。
+- **交互功能：** 驾驶视角切换、前进／倒车切换、CARLA Autopilot 启停控制。
+
+**[查看项目详情与实机照片 →](projects/carla-vr-driving.md)** · **[运行演示（约 23 秒）](assets/carla/driving-demo-web.mp4)**
 
 ## 自动驾驶 ODD 仿真测试
 
