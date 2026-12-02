@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | [沉浸式驾驶仿真平台](projects/carla-vr-driving.md) | CARLA · UE4 · MOZA · VR | 驾驶设备接入、实时渲染与 VR 交互 |
 | [自动驾驶 ODD 仿真测试](projects/odd-simulation.md) | RoadRunner · CARLA · Python | 2 张高保真地图、5 类冲突、2,268 次仿真与安全评估 |
-| 大模型智能数据查询 | NL2SQL · DeepSeek | 将自然语言查询转化为 SQL，并通过执行结果评估 |
+| [大模型智能数据查询](projects/text2sql.md) | NL2SQL · DeepSeek · SQL | 交通子集 EX 69.97%，第一作者已发表论文 |
 | 自动化文献综述生成 | LLM · 检索 · 重排序 | 文献检索、证据组织与证据约束生成 |
 
 ## 沉浸式驾驶仿真平台
@@ -48,13 +48,16 @@
 
 ## 大模型智能数据查询
 
-**将自然语言问题转化为 SQL，让使用者通过日常语言提出数据查询需求。**
+**基于上下文增强，将自然语言问题转化为 SQL；在 RSL-SQL 基础上开展交通领域适配、实验分析与提示校准。**
 
-- **技术栈：** NL2SQL、DeepSeek。
-- **项目内容：** 自然语言到 SQL 的转换，以及基于执行结果的评估。
-- **后续展示：** 算法架构、脱敏查询示例、实验结果与评价口径。
+[![交通 Text2SQL 方法架构](assets/text2sql/framework.jpg)](projects/text2sql.md)
 
-> 展示材料整理中：后续根据现有论文或实验表格补充准确率、数据集和对比方法。
+- **技术栈：** Python、SQL / SQLite、DeepSeek-Chat、Sentence-BERT。
+- **实验结果：** 343 道交通领域问题，EX 69.97%，较同模型 DIN-SQL 提升 5.54 个百分点；完整 BIRD 开发集 EX 65.51%。
+- **评估边界：** 人工复核后语义正确率 68.51%；区分执行一致与语义正确，明确上游方法来源。
+- **科研成果：** 第一作者发表于 Transportation Safety and Environment（2026）。
+
+**[查看方法、实验结果与个人工作 →](projects/text2sql.md)** · **[论文原文](https://doi.org/10.1093/tse/tdag025)**
 
 ## 自动化文献综述生成
 
