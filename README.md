@@ -31,7 +31,7 @@
 
 **重建两个真实封闭测试场，通过五类交通冲突与参数化批量测试，分析 CARLA Autopilot 的动态 ODD 边界。**
 
-[![真实测试场航拍与 CARLA 高保真地图重建对照](assets/odd/map-reconstruction.png)](projects/odd-simulation.md)
+[![CARLA 综合测试场地图全景](assets/odd/map-a-overview.png)](projects/odd-simulation.md)
 
 - **技术栈：** RoadRunner、CARLA、Python。
 - **个人参与：** 地图重建、五类冲突场景开发、Python 批量仿真、风险指标计算与结果分析。
